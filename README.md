@@ -59,6 +59,13 @@ catalog and user base. Built with Spring Boot, React, and PostgreSQL.
 - Node.js `^20.19.0` or `>=22.12.0`
 - Docker (for PostgreSQL and for running backend integration tests)
 
+### Run the application
+
+```bash
+docker compose up -d --build
+```
+Go with the below steps if you want to test individually.
+
 ### 1. Start the database
 ```bash
 docker compose up -d
