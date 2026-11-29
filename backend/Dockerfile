@@ -1,4 +1,3 @@
----
 FROM maven:3.10-eclipse-temurin-17-alpine AS build
 
 WORKDIR /application

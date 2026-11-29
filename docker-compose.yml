@@ -15,6 +15,24 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
+  library-backend:
+    build: ./backend
+    image: library-backend:v1
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  library-frontend:
+    build: ./frontend
+    image: library-frontend:v2
+    ports:
+      - "3000:80"
+    depends_on:
+      - library-backend
+    restart: unless-stopped
 volumes:
   library-pgdata:
