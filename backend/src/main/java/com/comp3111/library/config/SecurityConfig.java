@@ -64,7 +64,8 @@ public class SecurityConfig {
     private void applyAuthorizationMatrix(HttpSecurity http) throws Exception {
         http.authorizeRequests()
             .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-
+            .antMatchers("/actuator/health")
+                .permitAll()
             .antMatchers(HttpMethod.POST,
                     "/api/auth/register",
                     "/api/auth/login",
@@ -72,6 +73,7 @@ public class SecurityConfig {
                     "/api/auth/login/author").permitAll()
             .antMatchers(orTrailingSlash("/api/system/ai-status", "/api/system/health")).permitAll()
             .antMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**", "/error").permitAll()
+            
 
             .antMatchers("/api/librarian", "/api/librarian/**").hasRole(LIBRARIAN)
             .antMatchers(orTrailingSlash("/api/books/pending", "/api/books/approve")).hasRole(LIBRARIAN)

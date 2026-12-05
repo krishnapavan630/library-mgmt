@@ -79,3 +79,12 @@ library:
     duration-days: 14
     # Grace period before a freshly borrowed book may be returned by the borrower.
     min-self-return-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
