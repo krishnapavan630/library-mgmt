@@ -4,7 +4,9 @@
 # Author: Krishna Pavan
 # Date: 05/12/2026
 # These installation scripts are used while testing the project on an amazon linux ami pass this as a userdata to the EC2
-# version: 1.0.0
+# version: 1.0.1
+#############################################################
+
 set -e
 
 echo "===== Updating packages ====="
@@ -57,7 +59,7 @@ node -v
 npm -v
 java --version
 mvn --version
-kubectl version
+kubectl version --client
 
 echo
 echo "===== Host Information ====="

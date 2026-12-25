@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: library-backend
+  namespace: library
+spec:
+  selector:
+    app: library-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-backend
+  namespace: library
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: library-backend
+  template:
+    metadata:
+      labels:
+        app: library-backend
+    spec:
+      containers:
+        - name: library-backend
+          image: 871643592866.dkr.ecr.ap-south-1.amazonaws.com/library-backend:1.0.0
+          ports:
+            - containerPort: 8080
+
+          envFrom:
+            - configMapRef:
+                name: library-config
+            - secretRef:
+                name: library-secret
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+
