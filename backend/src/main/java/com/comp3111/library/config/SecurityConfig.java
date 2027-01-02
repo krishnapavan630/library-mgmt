@@ -64,7 +64,9 @@ public class SecurityConfig {
     private void applyAuthorizationMatrix(HttpSecurity http) throws Exception {
         http.authorizeRequests()
             .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-            .antMatchers("/actuator/health")
+            .antMatchers("/actuator/health",
+			 "/actuator/health/liveness",
+			 "/actuator/health/readiness")
                 .permitAll()
             .antMatchers(HttpMethod.POST,
                     "/api/auth/register",

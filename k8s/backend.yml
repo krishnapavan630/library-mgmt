@@ -18,17 +18,21 @@ metadata:
   namespace: library
 spec:
   replicas: 2
+
   selector:
     matchLabels:
       app: library-backend
+
   template:
     metadata:
       labels:
         app: library-backend
+
     spec:
       containers:
         - name: library-backend
-          image: 871643592866.dkr.ecr.ap-south-1.amazonaws.com/library-backend:1.0.0
+          image: 871643592866.dkr.ecr.ap-south-1.amazonaws.com/library-backend:1.0.2
+
           ports:
             - containerPort: 8080
 
@@ -38,17 +42,37 @@ spec:
             - secretRef:
                 name: library-secret
 
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=60.0"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "320Mi"
+            limits:
+              memory: "512Mi"
+
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 18
+
           livenessProbe:
             httpGet:
-              path: /actuator/health
+              path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 60
             periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
 
           readinessProbe:
             httpGet:
-              path: /actuator/health
+              path: /actuator/health/readiness
               port: 8080
-            initialDelaySeconds: 30
             periodSeconds: 10
-
+            timeoutSeconds: 3
+            failureThreshold: 3

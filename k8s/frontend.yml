@@ -19,16 +19,46 @@ metadata:
   namespace: library
 spec:
   replicas: 2
+
   selector:
     matchLabels:
       app: library-frontend
+
   template:
     metadata:
       labels:
         app: library-frontend
+
     spec:
       containers:
         - name: library-frontend
-          image: 871643592866.dkr.ecr.ap-south-1.amazonaws.com/library-frontend:1.0.0
+          image: 871643592866.dkr.ecr.ap-south-1.amazonaws.com/library-frontend:1.0.2
+
           ports:
             - containerPort: 80
+
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3

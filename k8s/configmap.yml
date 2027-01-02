@@ -5,5 +5,5 @@ metadata:
   namespace: library
 data:
   DB_URL: jdbc:postgresql://postgres:5432/library_db?connectTimeout=10&socketTimeout=120&tcpKeepAlive=true
-  CORS_ALLOWED_ORIGINS: http://<your-loadbalancer-dns>:3000
+  CORS_ALLOWED_ORIGINS: http://ac1be1d906c3946bb968774b78194ac5-711712474.ap-south-1.elb.amazonaws.com
   SPRINGDOC_ENABLED: "false"
